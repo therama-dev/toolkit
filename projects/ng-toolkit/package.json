@@ -1,6 +1,6 @@
 {
   "name": "@ramaeon/toolkit",
-  "version": "0.0.1",
+  "version": "0.0.6",
   "peerDependencies": {
     "@angular/common": "^20.2.0",
     "@angular/core": "^20.2.0"

@@ -4,18 +4,14 @@ import { Injectable } from '@angular/core';
 export class ClipboardHistoryService {
   private history: string[] = [];
 
-  getHistory() {
-    return [...this.history].reverse(); // latest first
-  }
-
   add(text: string) {
     if (text && !this.history.includes(text)) {
-      this.history.push(text);
-      if (this.history.length > 20) this.history.shift(); // limit history size
+      this.history.unshift(text); // add to top
+      if (this.history.length > 20) this.history.pop(); // limit history
     }
   }
 
-  clear() {
-    this.history = [];
+  getHistory(): string[] {
+    return this.history;
   }
 }
