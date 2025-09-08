@@ -124,5 +124,8 @@
     "@schematics/angular:resolver": {
       "typeSeparator": "."
     }
+  },
+  "cli": {
+    "analytics": "f397750f-a1d5-4252-8f77-494cce371f43"
   }
 }
