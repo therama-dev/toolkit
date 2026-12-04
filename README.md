@@ -1,48 +1,54 @@
-# Toolkit Library
+# Toolkit (`@ramaeon/toolkit`)
 
-The `Toolkit` library is an Angular package that provides reusable components, directives, and pipes to enhance your Angular applications. This library is designed to be modular and easy to integrate into any Angular project.
+An Angular 20 library workspace providing lightweight standalone components, directives, and pipes (`projects/ng-toolkit`), published as `@ramaeon/toolkit`.
 
 ## Features
 
-- **Clipboard Component**: A reusable component for copying text to the clipboard.
-- **Highlight Directive**: A directive to highlight elements on hover.
-- **TimeAgo Pipe**: A pipe to display relative time (e.g., "5 minutes ago").
+- **Clipboard Component (`ngt-clipboard`)**: Standalone button component for copying text to the system clipboard.
+- **Clipboard History Component (`ngt-clipboard-history`)**: Standalone component backed by `ClipboardHistoryService` that records up to 20 selected copies (`Ctrl+C` / `Cmd+C`) and pastes on click or `Ctrl+V` / `Cmd+V`.
+- **Highlight Directive (`[ngtHighlight]`)**: Standalone attribute directive that changes an element's background color on hover (defaults to `yellow`).
+- **TimeAgo Pipe (`ngtTimeAgo`)**: Standalone pipe that formats a `Date` or date string into a compact relative time string (e.g., `45s ago`, `5m ago`, `2h ago`, `3d ago`).
 
 ## Installation
-
-Install the library using npm:
 
 ```bash
 npm install @ramaeon/toolkit
 ```
 
+Requires `@angular/common` and `@angular/core` `^20.2.0`.
+
 ## Usage
 
+Import the standalone exports directly in your Angular component's `imports` array:
+
+```ts
+import {
+  ClipboardComponent,
+  ClipboardHistoryComponent,
+  HighlightDirective,
+  TimeAgoPipe,
+} from '@ramaeon/toolkit';
+```
+
 ### Clipboard Component
-
-The `ClipboardComponent` allows you to copy text to the clipboard with a customizable button label.
-
-#### Example:
 
 ```html
 <ngt-clipboard [text]="'Sample text to copy'" label="Copy Text"></ngt-clipboard>
 ```
 
-### Highlight Directive
-
-The `HighlightDirective` highlights an element when hovered over. You can specify the highlight color.
-
-#### Example:
+### Clipboard History Component
 
 ```html
-<p ngtHighlight="red">Hover me to highlight</p>
+<ngt-clipboard-history></ngt-clipboard-history>
+```
+
+### Highlight Directive
+
+```html
+<p ngtHighlight="lightblue">Hover me to highlight</p>
 ```
 
 ### TimeAgo Pipe
-
-The `TimeAgoPipe` transforms a date or timestamp into a relative time string (e.g., "5 minutes ago").
-
-#### Example:
 
 ```html
 <p>Last updated: {{ '2025-09-09T10:00:00Z' | ngtTimeAgo }}</p>
@@ -50,32 +56,31 @@ The `TimeAgoPipe` transforms a date or timestamp into a relative time string (e.
 
 ## Development
 
-### Building the Library
-
-To build the library, run:
+### Build the Library
 
 ```bash
-ng build ng-toolkit
+npx ng build ng-toolkit
 ```
 
-The build artifacts will be stored in the `dist/ng-toolkit` directory.
+Build artifacts are output to `dist/ng-toolkit`.
 
-### Running Unit Tests
-
-To execute unit tests, run:
+### Build the Workspace App
 
 ```bash
-ng test
+npm run build
 ```
 
-### Publishing the Library
-
-To publish the library to npm, ensure you have built it first, then run:
+### Run Unit Tests
 
 ```bash
+npm test
+```
+
+### Publishing
+
+Tagged releases (`v*`) are published to npm via `.github/workflows/npm-publish.yml`. To publish manually after building:
+
+```bash
+cd dist/ng-toolkit
 npm publish --access public
 ```
-
-## License
-
-This library is licensed under the MIT License.
